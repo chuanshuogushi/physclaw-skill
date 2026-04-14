@@ -1,0 +1,1 @@
+tmux new-session -d -s camera 'source /opt/ros/noetic/setup.bash; source /home/user/cobot_magic/camera_ws/devel/setup.bash; source /home/user/miniconda3/etc/profile.d/conda.sh; conda activate aloha; roslaunch realsense2_camera multi_camera.launch'

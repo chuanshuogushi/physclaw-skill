@@ -1,0 +1,1 @@
+bash /home/agilex/jeff/kill_ros.sh

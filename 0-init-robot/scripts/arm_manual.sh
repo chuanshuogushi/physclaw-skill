@@ -1,0 +1,1 @@
+tmux new-session -d -s arm_manual "printf '%s\n' '1' | sudo -S bash \"$HOME/cobot_magic/Piper_ros_private-ros-noetic-interrupt/can_config-4arms.sh\"; source /home/agilex/miniconda3/etc/profile.d/conda.sh; conda activate aloha; source $HOME/cobot_magic/Piper_ros_private-ros-noetic-interrupt/devel/setup.bash; roslaunch piper start_ms_piper_double_agilex.launch auto_enable:=1"
