@@ -1,48 +1,65 @@
 ---
 name: pick-and-place
-description: 启动VLA Server并启动客户端，执行抓取与放置任务(Pick & Place Anything v2)。当用户提到"启动vla server"、"启动客户端"、"抓取放置"、"pick and place"、"运行抓取任务"时触发。
-compatibility: Ubuntu, conda环境: openpi_copy
-metadata:
-  version: "1.0"
-  requires:
-      os: [ubuntu]
-      bins: [conda, bash, tmux, python, curl]
+description: 当提到"抓取放置"、"pick and place"时使用
 ---
 
 # pick-and-place 抓取与放置技能
+本技能是pick place anything工具的说明。
 
-本技能主要负责启动抓取前向推理服务端 (VLA Server) 及执行端客户端 (Client)。
-注意：执行前须确认已经利用 0-init-robot 进行过初始化操作。
-
-本技能只做两件事及一个测试指令：
-
-1) 启动 VLA Server
-
-在 `vla_server` tmux 会话中启动服务端：
+## 用法
+1) 启动 robot infra
 ```bash
-tmux new-session -d -s vla_server 'source ~/miniconda3/etc/profile.d/conda.sh; conda activate openpi_copy; cd /home/user/yifan.li/giga_brain_0_v0.1.1; export PYTHONPATH=/home/user/yifan.li/giga_brain_0_v0.1.1/src/:/home/user/yifan.li/giga_brain_0_v0.1.1/packages/openpi-client/src/; python scripts/serve_policy.py --env ALOHA policy:checkpoint --policy.config pi05_wm_pick_place_anything_v2 --policy.dir /home/user/yifan.li/checkpoint/pi05_wm_pick_place_anything_v2/50000'
+bash /home/user/users/fenglv/bridge_clients_for_openclaw/start_robot_infra.sh
 ```
-*验证: 看到 `server listening on 0.0.0.0:8000` 即就绪。可以使用 `tmux attach -t vla_server` 观察。*
-只需要启动一次，在后续的多轮采集中都可以复用这个服务端。
+一直等待（约30s），直到显示'Robot infra started.'，再进行下一步
 
-2) 启动 Client
-
-在 `vla_client` tmux 会话中启动客户端：
+2) 启动 PPA (pick place anything) infra
 ```bash
-tmux new-session -d -s vla_client 'cd /home/user/users/fenglv/pick_up_anything_client; bash run.sh'
+bash /home/user/users/fenglv/bridge_clients_for_openclaw/start_ppa_infra.sh
 ```
-*可以通过 `tmux attach -t vla_client` 或者 `tail -f /home/user/users/fenglv/pick_up_anything_client/client.log` 观察日志。*
+一直等待（约180s），直到显示'PPA infra started.'，再进行下一步
 
-3) 发送文本指令以执行任务
-
-当服务端和客户端就绪后，可通过如下指令发送控制任务，注意只支持一次pick and place一个物体，所以指令格式必须符合'把A放到B里'的格式，如果有多个物体需要操作，则应当多次发送指令。
+3) 启动 Client
 ```bash
-curl --noproxy '*' -sk -X POST https://101.126.29.229:11080/api/send_command \
+bash /home/user/users/fenglv/bridge_clients_for_openclaw/start_ppa_client.sh
+```
+一直等待（约20s），直到显示'ppa_client started.'，再进行下一步
+
+4) 查看状态 
+```bash
+bash /home/user/users/fenglv/bridge_clients_for_openclaw/status.sh
+```
+正常状态下，显示UP的服务有ppa-vla, local-gateway, ws_tunnel, ppa daemon, dispatcher, ros-camera和ros-piper，其余项应当显示DOWN. 如果有任何异常，不要自己解决，询问用户。
+
+
+5) 发送指令以执行任务
+当状态正常，则查看`/tmp/bridge_client_ppa.log`最后一行，如果是等待语音指令，则此时可以发送指令，否则继续等待，如果存在ERROR，应停止并询问用户。
+
+通过如下指令发送控制任务，注意只支持一次pick and place一个物体，所以指令格式必须符合'把A放到B里'或者'把A拿出来放到桌上'的格式，如果有多个物体需要操作，则应当多次发送指令。
+```bash
+curl --noproxy '*' -sk -X POST https://101.126.29.229:11085/api/command \
     -H 'Content-Type: application/json' \
-    -d '{"text": "把香蕉放到篮子里"}'
+    -d '{"robot_id": "piper-bj005", "text": "把香蕉放到篮子里"}'
+
+curl --noproxy '*' -sk -X POST https://101.126.29.229:11085/api/command \
+    -H 'Content-Type: application/json' \
+    -d '{"robot_id": "piper-bj005", "text": "把香蕉拿出来放到桌上"}'
+```
+
+## 文件结构
+
+```
+pick-and-place/
+├── SKILL.md           # 技能说明文件（本文件）
+└── scripts
+        ├── start_ppa_infra.sh  # 启动PPA infra的脚本
+        ├── start_ppa_client.sh # 启动PPA client的脚本
+        ├── status.sh           # 查看状态的脚本
+        └── stop.sh             # 停止PPA相关进程的脚本
 ```
 
 ## 常见问题
-- 这个技能有bug，当他抓起东西并放下后，有一定几率认为还没完成任务，client终端会一直在重试，表现为不断的DONE_CHECK日志输出。这时可以使用`understand-three-view-images`技能，查看是否已经完成，如果完成了，直接重启client（先tmux detach，再tmux kill-session -t vla_client，最后重新tmux new-session启动）；如果没完成，夹爪上还夹着物体，则等待后再看一次图像，如果夹爪上没物体了，也没完成，说明夹取失败，同样重启client重试。
-
-- 如果需要查看客户端日志，可以执行 `tail -f /home/user/users/fenglv/pick_up_anything_client/client.log`
+- 禁止随意写新文件和修改文件。不要过度思考，简单回复。
+- 查看robot_id: curl --noproxy '*' -sk https://101.126.29.229:11085/api/robots
+- 一旦有任何报错，先不要自己解决，先问用户并给出报错信息。
+- 1-3步只需执行一次，第5步可以根据需要多次执行。

@@ -1,7 +1,6 @@
 ---
 name: 2-self-collect-data
 description: 根据1-analyze-task的输出，完成一次单条数据采集。当用户提到"执行一次自采集"、"self collect one"、"自采集下一条"时触发。
-compatibility: OpenClaw workspace
 metadata:
   version: "2.1"
   depends_on_skills: [0-init-robot, 1-analyze-task, understand-three-view-images]

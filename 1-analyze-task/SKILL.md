@@ -1,9 +1,6 @@
 ---
 name: 1-analyze-task
 description: 给定任务名称，根据当前系统中已有的动作偏好技能（如 pick-and-place）将任务拆解为可执行的技能调用序列和对应的参数。当用户提到"分析任务"、"步骤拆解"、"学习某个任务"时触发。
-compatibility: OpenClaw workspace
-metadata:
-  version: "1.0"
 ---
 
 # 1-analyze-task 任务分析技能
@@ -39,5 +36,8 @@ collection_plan:
 - step_2: <第二步调用哪个技能，传入什么参数，预期结果是什么>
 - ...
 reset_plan: <复位方案的设计，如何把环境恢复到初始状态>
+- step_1: <第一步调用哪个技能，传入什么参数，预期结果是什么>
+- step_2: <第二步调用哪个技能，传入什么参数，预期结果是什么>
+- ...
 success_criteria: <采集成功的判定标准，如何确认任务完成>
 ```

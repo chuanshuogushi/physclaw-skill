@@ -1,7 +1,6 @@
 ---
 name: 3-reset-env
 description: 读取任务分析规划（由1-analyze-task产出）中的复位规划，根据指定的技能或要求执行一次环境复位。当用户提到"执行一次复位"、"reset once"、"下一轮前复位"时触发。
-compatibility: OpenClaw workspace
 metadata:
   version: "2.0"
   depends_on_skills: [1-analyze-task]
