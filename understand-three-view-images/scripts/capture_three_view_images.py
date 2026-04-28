@@ -37,11 +37,11 @@ class ThreeViewImageCapture:
         rospy.Subscriber(self.left_topic, Image, self.img_left_callback, queue_size=10)
         rospy.Subscriber(self.right_topic, Image, self.img_right_callback, queue_size=10)
         
-        print(f"订阅话题:")
-        print(f"  前视角: {self.front_topic}")
-        print(f"  左视角: {self.left_topic}")
-        print(f"  右视角: {self.right_topic}")
-        print("等待图像数据...")
+        # print(f"订阅话题:")
+        # print(f"  前视角: {self.front_topic}")
+        # print(f"  左视角: {self.left_topic}")
+        # print(f"  右视角: {self.right_topic}")
+        # print("等待图像数据...")
     
     def img_front_callback(self, msg):
         """前视角相机回调函数"""
@@ -127,10 +127,10 @@ class ThreeViewImageCapture:
             frames = self.get_synchronized_frames()
             if frames is not None:
                 front_img, left_img, right_img = frames
-                print(f"成功获取同步图像 (第{i+1}次尝试)")
-                print(f"  前视角尺寸: {front_img.shape}")
-                print(f"  左视角尺寸: {left_img.shape}")
-                print(f"  右视角尺寸: {right_img.shape}")
+                # print(f"成功获取同步图像 (第{i+1}次尝试)")
+                # print(f"  前视角尺寸: {front_img.shape}")
+                # print(f"  左视角尺寸: {left_img.shape}")
+                # print(f"  右视角尺寸: {right_img.shape}")
                 
                 # 保存图像
                 return self.save_images(front_img, left_img, right_img, output_dir)
@@ -147,7 +147,7 @@ class ThreeViewImageCapture:
             result = self.capture_once(output_dir)
             
             if result:
-                print("\n捕获完成！")
+                # print("\n捕获完成！")
                 return True
             else:
                 print("\n捕获失败！")
@@ -164,11 +164,11 @@ class ThreeViewImageCapture:
 def main():
     """主函数"""
     # 设置输出目录
-    output_dir = os.path.join(os.path.expanduser('~'), '.openclaw', 'workspace', 'understand-three-view-images', 'tmp')
+    output_dir = os.path.join(os.path.expanduser('~'), '.openclaw', 'workspace', 'skills', 'understand-three-view-images', 'tmp')
     
-    print("=" * 60)
-    print("三视角RGB图像捕获工具")
-    print("=" * 60)
+    # print("=" * 60)
+    # print("三视角RGB图像捕获工具")
+    # print("=" * 60)
     
     # 创建捕获器
     capture = ThreeViewImageCapture()
@@ -177,8 +177,9 @@ def main():
     success = capture.run(output_dir)
     
     if success:
-        print("\n✅ 图像捕获成功！")
-        print(f"图像保存在: {output_dir}")
+        pass
+        # print("\n✅ 图像捕获成功！")
+        # print(f"图像保存在: {output_dir}")
     else:
         print("\n❌ 图像捕获失败！")
         print("请检查:")

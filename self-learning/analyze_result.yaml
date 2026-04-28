@@ -1,0 +1,13 @@
+task_name: 清理桌面
+dataset_dir: /home/user/.openclaw/workspace/skills/self-learning/dataset
+need_collect_count: 10
+task_description: 清理桌面任务，将桌面上的物品（香蕉）放入指定的容器（棕色圆形编织托盘）中，使桌面保持整洁。
+collection_plan:
+- step_1: 调用'pick-and-place'技能，传入参数"把香蕉放到棕色圆形编织托盘里"，预期结果是香蕉从桌面拿起并放入托盘中
+- step_2: 检查香蕉是否在托盘中，桌面是否干净
+reset_plan:
+- step_1: 调用'pick-and-place'技能，传入参数"把香蕉从棕色圆形编织托盘里拿出来放到桌上"，预期结果是香蕉从托盘中取出放回桌面
+- step_2: 检查香蕉是否在桌面上，托盘是否为空
+success_criteria:
+- 采集成功：香蕉不在桌面上，且在棕色圆形编织托盘中
+- 复位成功：香蕉在桌面上，棕色圆形编织托盘为空

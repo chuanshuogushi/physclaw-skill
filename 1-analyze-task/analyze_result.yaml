@@ -1,0 +1,12 @@
+task_name: 清理桌面
+dataset_dir: /home/user/.openclaw/workspace/data/clean_desk
+episode_idx: 0
+total_collect_count: 50
+task_description: 清理桌面上的物品，将香蕉放入编织篮中，使桌面保持整洁
+collection_plan:
+- step_1: 调用pick-and-place技能，传入参数"把香蕉放到篮子里"，预期结果是香蕉被放入棕色编织篮中
+- step_2: 调用understand-three-view-images技能，传入参数"请确认香蕉是否在篮子里，桌面是否整洁"，用于验证采集结果
+reset_plan:
+- step_1: 调用pick-and-place技能，传入参数"把香蕉拿出来放到桌上"，预期结果是香蕉被放回桌面原位置附近
+- step_2: 调用understand-three-view-images技能，传入参数"请确认香蕉是否在桌面上，编织篮是否为空"，用于验证复位结果
+success_criteria: 香蕉不在桌面上且在编织篮中，桌面保持整洁状态

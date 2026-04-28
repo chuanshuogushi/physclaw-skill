@@ -1,0 +1,62 @@
+task_name: 清理桌面
+dataset_dir: /home/user/.openclaw/workspace/skills/self-learning/dataset
+need_collect_count: 10
+collected_count: 9
+status: running
+start_time: 2026-04-28 22:04
+current_step: 第十四次采集成功，准备进行复位
+failed_attempts: 4
+successful_collections:
+  - episode_idx: 2
+    timestamp: 2026-04-28 22:12
+    result: success
+    note: 香蕉已成功放入棕色圆形编织托盘中
+  - episode_idx: 3
+    timestamp: 2026-04-28 22:15
+    result: success
+    note: 香蕉已成功放入棕色圆形编织托盘中，桌面干净整洁
+  - episode_idx: 6
+    timestamp: 2026-04-28 22:23
+    result: success
+    note: 香蕉已放入棕色圆形编织托盘中，桌面无其他香蕉
+  - episode_idx: 7
+    timestamp: 2026-04-28 22:27
+    result: success
+    note: 香蕉已放入棕色圆形编织托盘中，桌面无香蕉
+  - episode_idx: 8
+    timestamp: 2026-04-28 22:31
+    result: success
+    note: 香蕉已成功放入棕色圆形编织托盘中，桌面无香蕉
+  - episode_idx: 11
+    timestamp: 2026-04-28 22:41
+    result: success
+    note: 香蕉已放入棕色圆形编织托盘中，桌面仍有少量碎屑不影响采集成功判定
+  - episode_idx: 12
+    timestamp: 2026-04-28 22:46
+    result: success
+    note: 香蕉已放入棕色圆形编织托盘中
+  - episode_idx: 13
+    timestamp: 2026-04-28 22:50
+    result: success
+    note: 香蕉已放入棕色圆形编织托盘中，桌面整洁
+  - episode_idx: 14
+    timestamp: 2026-04-28 22:54
+    result: success
+    note: 机械臂已将香蕉放入棕色圆形编织托盘中，桌面保持整洁，托盘位置发生移动
+failed_collections:
+  - episode_idx: 4
+    timestamp: 2026-04-28 22:19
+    result: failed
+    note: 香蕉正处于被放入托盘的操作过程中，尚未完全放入托盘中
+  - episode_idx: 5
+    timestamp: 2026-04-28 22:21
+    result: failed
+    note: 香蕉没有放入棕色圆形编织托盘中，桌面存在污渍
+  - episode_idx: 9
+    timestamp: 2026-04-28 22:35
+    result: failed
+    note: 执行抓取放置指令后，香蕉仍处于桌面上未放入棕色圆形编织托盘中
+  - episode_idx: 10
+    timestamp: 2026-04-28 22:38
+    result: failed
+    note: 香蕉仍在桌面上未放入棕色圆形编织托盘中

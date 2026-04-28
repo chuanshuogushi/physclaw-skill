@@ -1,0 +1,1 @@
+source /opt/ros/noetic/setup.bash; source ~/cobot_magic/Piper_ros_private-ros-noetic/devel/setup.bash; rosnode list | grep -q realsense2_camera && echo "✅ 相机节点正在运行" || echo "❌ 相机节点未运行"
