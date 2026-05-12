@@ -5,26 +5,18 @@ description: 完成一次单条数据采集。当用户提到"执行一次自采
 
 # 2-self-collect-data
 ## Workflow
-1. 阅读`~/.openclaw/workspace/skills/self-learning/analyze_result.yaml`，获取collection_plan和success_criteria。
-2. 执行动作规划：按照collection_plan调用对应技能进行采集。
-3. 结果判定：使用技能`understand-three-view-images` 理解当前场景，根据succecss_criteria判断是否完成采集。
-4. 更新采集日志：每轮单条任务（不论成败）完毕后，需记录以下字段：
+1. 阅读`~/.openclaw/workspace/skills/self-learning/analyze_result.yaml`，获取collection_command, collect_success_criteria, prompt_for_judging_collect.
+2. 执行动作规划：按照collection_command执行shell命令进行采集。sleep 10s等待动作完成和环境稳定。
+3. 结果判定：使用`/home/user/.openclaw/workspace/skills/understand-three-view-images/scripts/auto_understand_images.sh --prompt <prompt_for_judging_collect>`理解当前场景，根据collect_success_criteria判断是否完成采集。
+4. 如果采集失败，再次从步骤3开始尝试。如果collect_attempts超过3次仍未成功，则向用户请求人工介入。
+5. 如果采集成功，在采集日志末尾记录以下字段：
 ```text
-episode_idx: <本次采集的序号>
+episode_idx: <数据序号>
+phase: collect
 current_collect_count: <目前成功采集的条数>
 collect_result: success | failed
-need_reset: true | false
-need_next_collect: true | false
-note: <任意异常细节、原因或成功说明>
+collect_attempts: <本次采集尝试次数>
 ```
-5. 根据判定结果更新采集计数，并输出本轮采集的结果统计信息。
 
 ## 文件结构
-
-采集日志：`/home/user/.openclaw/workspace/skills/2-self-collect-data/collect_log.yaml`
-
-字段补充说明：
-- `need_reset=true`：采集成功而且还需要下一条时（`new_collect_count < target`）。
-- `need_next_collect=true`：当尚未达到全量目标、必须继续。
-
-
+采集日志：`/home/user/.openclaw/workspace/skills/self-learning/collect_log.yaml`

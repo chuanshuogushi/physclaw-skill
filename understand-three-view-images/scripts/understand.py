@@ -64,15 +64,23 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     # 替换为你实际想要测试的多张图片路径
+    # IMAGE_PATHS = [
+    #     "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/front_view.jpg",
+    #     "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/left_view.jpg",
+    #     "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/right_view.jpg",
+    # ]
+    # # 你想对图片说的话（提问）
+    # System_prompt = "3张图像为机器人的头部相机以及左右臂相机同一时刻拍摄的图像，请综合这几张图片的内容回答："
+    
     IMAGE_PATHS = [
         "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/front_view.jpg",
-        "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/left_view.jpg",
-        "/home/user/.openclaw/workspace/skills/understand-three-view-images/tmp/right_view.jpg",
     ]
-    # 你想对图片说的话（提问）
-    PROMPT = "3张图像为机器人的头部相机以及左右臂相机图像，请综合这几张图片的内容回答：机器人当前的环境是什么样子的？"
+    System_prompt = "图像为机器人身上相机拍摄的，请综合图片的内容简单回答："
+    
+    User_prompt = "桌子上有什么？"
     if args.prompt.strip():
-        PROMPT = args.prompt.strip()
+        User_prompt = args.prompt.strip()
+    PROMPT = System_prompt + User_prompt
     
     if API_KEY == "YOUR_API_KEY_HERE":
         print("注意: 请先在代码中填入你的 API_KEY。")
